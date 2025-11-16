@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://cmhj2vb4nxr7q"]
+
+[ext_resource type="Script" path="res://scripts/game_world.gd" id="1_gameworld"]
+[ext_resource type="PackedScene" uid="uid://b5qxwv8ywqy8c" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="3_camera"]
+
+[node name="GameWorld" type="Node2D"]
+script = ExtResource("1_gameworld")
+player_scene = ExtResource("2_player")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 1000.0
+offset_bottom = 1000.0
+color = Color(0.2, 0.4, 0.2, 1)
+
+[node name="PlayerSpawnPoint" type="Marker2D" parent="."]
+position = Vector2(500, 300)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = true
+script = ExtResource("3_camera")
