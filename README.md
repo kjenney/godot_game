@@ -40,8 +40,9 @@ A top-down action-adventure game with multiple playable characters, built in God
 - Godot will automatically detect and compile them
 
 ### 3. Setup GameManager Autoload
-- Go to **Project → Project Settings → Autoload**
-- Add `game_manager.gd` with name "GameManager"
+- Go to **Project → Project Settings → Globals → Autoload**
+- Click the folder icon and select `res://scripts/game_manager.gd`
+- Set Node Name to "GameManager"
 - Click "Add"
 
 ### 4. Configure Input Map
@@ -216,8 +217,8 @@ Replace placeholder sprites with your own:
 - Verify `player.gd` is attached
 - Check console for errors (Ctrl+F11)
 
-**Selection screen crashes:**
-- Ensure GameManager is in Autoload
+**Selection screen crashes or "GameManager not declared" errors:**
+- Ensure GameManager is in Autoload (Project → Project Settings → Globals → Autoload)
 - Verify character resources are assigned
 - Check node names match script expectations
 
