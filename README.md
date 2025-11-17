@@ -46,15 +46,25 @@ A top-down action-adventure game with multiple playable characters, built in God
 - Click "Add"
 
 ### 4. Configure Input Map
-- **Project → Project Settings → Input Map**
-- Verify these exist (add if missing):
+- Go to **Project → Project Settings → Globals → Input Map**
+- Verify these actions exist (they should be there by default):
   - `ui_left`, `ui_right`, `ui_up`, `ui_down`
   - `ui_accept` (Enter/Space)
+- If any are missing, add them and map to Arrow Keys/WASD/Enter
 
 ### 5. Create Character Resources
-Create 3 resources in `res://resources/characters/`:
 
-**warrior_data.tres** (New Resource → CharacterData):
+**First, create the folders:**
+- In FileSystem panel, right-click `res://` → **Create Folder** → name it `resources`
+- Right-click `res://resources/` → **Create Folder** → name it `characters`
+
+**Then create each character resource:**
+- Right-click `res://resources/characters/` → **New Resource...**
+- Type `CharacterData` in the search box and select it → **Create**
+- Save as the filename below
+- Fill in the Inspector panel on the right with these values:
+
+**warrior_data.tres**:
 ```
 Character Name: Warrior
 Description: Strong and durable
