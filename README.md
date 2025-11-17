@@ -95,38 +95,117 @@ Has Bow: ✓
 ```
 
 ### 6. Create Player Scene (`player.tscn`)
-```
-CharacterBody2D (Player)
-├── AnimatedSprite2D
-├── CollisionShape2D (CircleShape2D, radius 16)
-└── Camera2D (enabled)
-```
-- Attach `player.gd` script to root
-- Save as `res://scenes/characters/player.tscn`
+
+**First, create the folders:**
+- In FileSystem, right-click `res://` → **Create Folder** → name it `scenes`
+- Right-click `res://scenes/` → **Create Folder** → name it `characters`
+
+**Create the scene:**
+- Click **Scene** (top-left) → **New Scene**
+- Click **Other Node** and search for `CharacterBody2D` → **Create**
+- Rename it to "Player" (in the Scene panel, right-click the node → Rename)
+- Right-click Player → **Add Child Node** → search `AnimatedSprite2D` → **Create**
+- Right-click Player → **Add Child Node** → search `CollisionShape2D` → **Create**
+- Right-click Player → **Add Child Node** → search `Camera2D` → **Create**
+
+**Configure AnimatedSprite2D:**
+- Select the AnimatedSprite2D node
+- In Inspector, find **Sprite Frames** → click **[empty]** → **New SpriteFrames**
+- Click the SpriteFrames you just created to open the animation editor (bottom panel)
+- You'll see "default" animation - this is fine for now (we'll add sprites later)
+
+**Configure CollisionShape2D:**
+- Select the CollisionShape2D node
+- In Inspector, find **Shape** → click **[empty]** → **New CircleShape2D**
+- Click the CircleShape2D, then set **Radius** to `16`
+
+**Configure Camera2D:**
+- Select the Camera2D node
+- In Inspector, check the box **Enabled**
+
+**Attach script and save:**
+- Select the Player (root) node
+- Click the script icon (scroll/page icon) or press Ctrl+A
+- Click **Load** and select `res://scripts/player.gd`
+- Save the scene: **Scene → Save Scene** → save as `res://scenes/characters/player.tscn`
 
 ### 7. Create Character Selection (`character_selection.tscn`)
-```
-Control (CharacterSelection)
-└── VBoxContainer
-    ├── Label (CharacterName)
-    ├── Label (Description)  
-    ├── TextureRect (CharacterSprite)
-    ├── Label (Stats)
-    └── HBoxContainer
-        └── Button (Select) "SELECT CHARACTER"
-```
-- Attach `character_selection.gd` to root
-- In Inspector, add all 3 character data to "Characters" array
-- Save as `res://scenes/ui/character_selection.tscn`
+
+**First, create the folder:**
+- In FileSystem, right-click `res://scenes/` → **Create Folder** → name it `ui`
+
+**Create the scene:**
+- Click **Scene** → **New Scene**
+- Click **User Interface** (this creates a Control node)
+- Rename the root node to "CharacterSelection"
+
+**Add the container:**
+- Right-click CharacterSelection → **Add Child Node** → search `VBoxContainer` → **Create**
+
+**Add UI elements (all as children of VBoxContainer):**
+- Right-click VBoxContainer → **Add Child Node** → search `Label` → **Create**
+  - Rename this Label to "CharacterName"
+- Right-click VBoxContainer → **Add Child Node** → `Label` → **Create**
+  - Rename to "Description"
+- Right-click VBoxContainer → **Add Child Node** → search `CenterContainer` → **Create**
+  - Rename to "CharacterDisplay"
+- Right-click **CharacterDisplay** → **Add Child Node** → search `TextureRect` → **Create**
+  - Rename to "CharacterSprite"
+- Right-click VBoxContainer → **Add Child Node** → `Label` → **Create**
+  - Rename to "Stats"
+- Right-click VBoxContainer → **Add Child Node** → search `HBoxContainer` → **Create**
+
+**Add the button:**
+- Right-click HBoxContainer → **Add Child Node** → search `Button` → **Create**
+- Rename to "Select"
+- Select the Select button
+- In Inspector, find **Text** and type: `SELECT CHARACTER`
+
+**Attach script and configure:**
+- Select the CharacterSelection (root) node
+- Click the script icon or press Ctrl+A → **Load** → select `res://scripts/character_selection.gd`
+- With CharacterSelection still selected, look in the **Inspector panel** (right side)
+- Scroll down in the Inspector until you see **Characters** (should be right below the Script path)
+- Click on **Characters** → you'll see "Array[CharacterData] (size 0)"
+- Change the array size from `0` to `3` (click the number or the arrows)
+- Three elements will appear: [0], [1], [2]
+- Click the dropdown next to each element and select:
+  - Element 0: `res://resources/characters/warrior_data.tres`
+  - Element 1: `res://resources/characters/rogue_data.tres`
+  - Element 2: `res://resources/characters/mage_data.tres`
+- Save the scene: **Scene → Save Scene** → save as `res://scenes/ui/character_selection.tscn`
 
 ### 8. Create Test Level (`test_level.tscn`)
-```
-Node2D (GameWorld)
-├── ColorRect (background, size 1000x1000)
-└── Player (instance of player.tscn)
-```
-- Attach `game_world.gd` to root
-- Save as `res://scenes/levels/test_level.tscn`
+
+**First, create the folder:**
+- In FileSystem, right-click `res://scenes/` → **Create Folder** → name it `levels`
+
+**Create the scene:**
+- Click **Scene** → **New Scene**
+- Click **Other Node** → search `Node2D` → **Create**
+- Rename the root node to "GameWorld"
+
+**Add background ColorRect:**
+- Right-click GameWorld → **Add Child Node** → search `ColorRect` → **Create**
+- Rename to "Background"
+- Select the Background node
+- Find **Color** and click it to choose a color (e.g., dark green/gray for grass/ground)
+- In Inspector, find **Layout** section  → look for **Transform**  → look for **Size**
+- Set **Size** to `X: 1000`, `Y: 1000`
+- Set **Position** to `X: 0`, `Y: 0` if needed
+
+**Add player instance:**
+- Right-click GameWorld → **Instantiate Child Scene**
+- Navigate to and select `res://scenes/characters/player.tscn`
+- The Player instance will appear in the scene
+- You can position it in the center: select Player, go to **Transfort** and set Position to `X: 500`, `Y: 500`
+
+**Attach script and save:**
+- Select the GameWorld (root) node
+- Click the script icon or press Ctrl+A → **Load** → select `res://scripts/game_world.gd`
+- In Inspector, you'll see **Player Scene** variable
+- Click the dropdown → navigate to and select `res://scenes/characters/player.tscn`
+- Save the scene: **Scene → Save Scene** → save as `res://scenes/levels/test_level.tscn`
 
 ### 9. Set Main Scene
 - **Project → Project Settings → Application → Run**
