@@ -129,7 +129,46 @@ Has Bow: ✓
 - Click **Load** and select `res://scripts/player.gd`
 - Save the scene: **Scene → Save Scene** → save as `res://scenes/characters/player.tscn`
 
-### 7. Create Character Selection (`character_selection.tscn`)
+### 7. Create Placeholder Sprites (Optional but Recommended)
+
+Without sprites, your characters will be invisible. Let's create simple colored placeholders:
+
+**Generate placeholder images:**
+- In Godot, go to **File → Run Script** (top menu)
+- Navigate to and select `res://scripts/create_placeholders.gd`
+- Click **Run**
+- Check the **Output** panel - you should see "Created: res://assets/sprites/..."
+- Press **F5** in the FileSystem panel to refresh and see the new files
+
+This creates three 32x32 colored squares:
+- `warrior_placeholder.png` (blue)
+- `rogue_placeholder.png` (green)
+- `mage_placeholder.png` (purple)
+
+**Create SpriteFrames for each character:**
+
+For **Warrior**:
+- In FileSystem, right-click `res://resources/characters/` → **New Resource...**
+- Search for `SpriteFrames` → **Create**
+- Save as `warrior_frames.tres`
+- The SpriteFrames editor will open at the bottom
+- You'll see "default" animation - click the "+" next to it to add a frame
+- In the file browser, navigate to `res://assets/sprites/warrior_placeholder.png` and select it
+- Click **Open** - the blue sprite will appear
+- Close the SpriteFrames editor
+
+Repeat for **Rogue** (save as `rogue_frames.tres`, use `rogue_placeholder.png`) and **Mage** (save as `mage_frames.tres`, use `mage_placeholder.png`).
+
+**Assign SpriteFrames to Character Data:**
+- In FileSystem, double-click `res://resources/characters/warrior_data.tres`
+- In Inspector, find **Sprite Frames** → click **[empty]** dropdown
+- Select **Load** → navigate to `res://resources/characters/warrior_frames.tres`
+- Repeat for `rogue_data.tres` (assign `rogue_frames.tres`) and `mage_data.tres` (assign `mage_frames.tres`)
+- Save all (Ctrl+S)
+
+Now your characters will be visible as colored squares!
+
+### 8. Create Character Selection (`character_selection.tscn`)
 
 **First, create the folder:**
 - In FileSystem, right-click `res://scenes/` → **Create Folder** → name it `ui`
@@ -175,7 +214,7 @@ Has Bow: ✓
   - Element 2: `res://resources/characters/mage_data.tres`
 - Save the scene: **Scene → Save Scene** → save as `res://scenes/ui/character_selection.tscn`
 
-### 8. Create Test Level (`test_level.tscn`)
+### 9. Create Test Level (`test_level.tscn`)
 
 **First, create the folder:**
 - In FileSystem, right-click `res://scenes/` → **Create Folder** → name it `levels`
@@ -194,11 +233,11 @@ Has Bow: ✓
 - Set **Size** to `X: 1000`, `Y: 1000`
 - Set **Position** to `X: 0`, `Y: 0` if needed
 
-**Add player instance:**
-- Right-click GameWorld → **Instantiate Child Scene**
-- Navigate to and select `res://scenes/characters/player.tscn`
-- The Player instance will appear in the scene
-- You can position it in the center: select Player, go to **Transfort** and set Position to `X: 500`, `Y: 500`
+**Add player spawn point:**
+- Right-click GameWorld → **Add Child Node** → search `Marker2D` → **Create**
+- Rename to **"PlayerSpawnPoint"**
+- Select PlayerSpawnPoint, got to **Transfort** and set Position to `X: 500`, `Y: 500` (center of map)
+- Note: The player will be spawned dynamically by the script, not placed manually
 
 **Attach script and save:**
 - Select the GameWorld (root) node
@@ -207,11 +246,11 @@ Has Bow: ✓
 - Click the dropdown → navigate to and select `res://scenes/characters/player.tscn`
 - Save the scene: **Scene → Save Scene** → save as `res://scenes/levels/test_level.tscn`
 
-### 9. Set Main Scene
+### 10. Set Main Scene
 - **Project → Project Settings → Application → Run**
 - Main Scene: `character_selection.tscn`
 
-### 10. Run the Game!
+### 11. Run the Game!
 - Press **F5**
 - Select a character
 - Use **WASD** or **Arrow Keys** to move

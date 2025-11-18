@@ -61,6 +61,6 @@ func select_character():
 	
 	# Set the selected character in the game manager
 	GameManager.set_character(characters[current_index])
-	
+
 	# Load the main game scene
-	get_tree().change_scene_to_file("res://game_world.tscn")
+	get_tree().change_scene_to_file("res://scenes/levels/test_level.tscn")
